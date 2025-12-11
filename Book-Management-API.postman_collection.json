@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Book Management API",
+    "description": "API endpoints for Book Management System with JPA/MySQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/api/books"
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/api/books/1"
+      }
+    },
+    {
+      "name": "Create Book - Clean Code",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"price\": 45.99,\n  \"quantity\": 10,\n  \"category\": \"Programming\"\n}"
+        },
+        "url": "http://localhost:8090/api/books"
+      }
+    },
+    {
+      "name": "Create Book - Pragmatic Programmer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"The Pragmatic Programmer\",\n  \"author\": \"Andrew Hunt\",\n  \"isbn\": \"9780135957059\",\n  \"price\": 39.99,\n  \"quantity\": 15,\n  \"category\": \"Programming\"\n}"
+        },
+        "url": "http://localhost:8090/api/books"
+      }
+    },
+    {
+      "name": "Create Book - Design Patterns",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Design Patterns\",\n  \"author\": \"Gang of Four\",\n  \"isbn\": \"9780201633610\",\n  \"price\": 54.99,\n  \"quantity\": 8,\n  \"category\": \"Programming\"\n}"
+        },
+        "url": "http://localhost:8090/api/books"
+      }
+    },
+    {
+      "name": "Test Duplicate Title (Should Fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Different Author\",\n  \"isbn\": \"1234567890123\",\n  \"price\": 29.99,\n  \"quantity\": 5,\n  \"category\": \"Programming\"\n}"
+        },
+        "url": "http://localhost:8090/api/books"
+      }
+    },
+    {
+      "name": "Count Books by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8090/api/books/inventory?category=Programming",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8090",
+          "path": ["api", "books", "inventory"],
+          "query": [
+            { "key": "category", "value": "Programming" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update All Prices (+10%)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8090/api/books/updateBook"
+      }
+    },
+    {
+      "name": "Delete Book by ISBN",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8090/api/books/deleteBook/9780132350884"
+      }
+    }
+  ]
+}
