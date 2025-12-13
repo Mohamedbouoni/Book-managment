@@ -1,7 +1,7 @@
 package org.example.bookmanagement.controller;
 
 import jakarta.validation.Valid;
-import org.example.bookmanagement.DTO.BookRequest;
+import org.example.bookmanagement.dto.BookRequest;
 import org.example.bookmanagement.model.Book;
 import org.example.bookmanagement.service.BookService;
 import org.springframework.http.ResponseEntity;

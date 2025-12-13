@@ -4,6 +4,7 @@ import org.example.bookmanagement.model.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -42,4 +43,40 @@ public interface BookRepository extends JpaRepository<Book, Long> {
      * @return an Optional containing the book if found, empty otherwise
      */
     Optional<Book> findByIsbnIgnoreCase(String isbn);
+
+    /**
+     * Find all books by a specific author
+     * @param authorId the ID of the author
+     * @return list of books by this author
+     */
+    List<Book> findByAuthor_Id(Long authorId);
+
+    /**
+     * Find all books by a specific publisher
+     * @param publisherId the ID of the publisher
+     * @return list of books by this publisher
+     */
+    List<Book> findByPublisher_Id(Long publisherId);
+
+    /**
+     * Find all books with a specific tag (case-insensitive)
+     * @param tagName the name of the tag
+     * @return list of books with this tag
+     */
+    List<Book> findByTags_NameIgnoreCase(String tagName);
+
+    /**
+     * Find all books in a specific category (case-insensitive)
+     * @param category the category to search for
+     * @return list of books in this category
+     */
+    List<Book> findByCategoryIgnoreCase(String category);
+
+    /**
+     * Find books by publication year
+     * @param year the publication year
+     * @return list of books published in the given year
+     */
+    List<Book> findByPublicationYear(Integer year);
 }
+
